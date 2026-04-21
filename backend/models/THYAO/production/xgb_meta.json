@@ -1,0 +1,20 @@
+{
+  "params": {
+    "objective": "multi:softprob",
+    "num_class": 3,
+    "eval_metric": "mlogloss",
+    "learning_rate": 0.04,
+    "max_depth": 6,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "min_child_weight": 3,
+    "gamma": 0.1,
+    "reg_alpha": 0.1,
+    "reg_lambda": 1.0,
+    "use_label_encoder": false,
+    "tree_method": "hist",
+    "verbosity": 0,
+    "seed": 42
+  },
+  "n_features": 47
+}

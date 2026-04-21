@@ -1,0 +1,602 @@
+{
+  "AKBNK": {
+    "versions": [
+      {
+        "version": "production",
+        "source_path": "models\\AKBNK\\v1",
+        "prod_path": "models\\AKBNK\\production",
+        "metrics": {
+          "lstm_val_acc": 0.3589743673801422,
+          "xgb_f1": 0.3267,
+          "n_train": 534,
+          "n_val": 134,
+          "trained_at": "2026-04-21T14:31:06.481387+00:00"
+        },
+        "promoted_at": "2026-04-21T14:31:06.488580+00:00"
+      }
+    ],
+    "production": {
+      "version": "production",
+      "source_path": "models\\AKBNK\\v1",
+      "prod_path": "models\\AKBNK\\production",
+      "metrics": {
+        "lstm_val_acc": 0.3589743673801422,
+        "xgb_f1": 0.3267,
+        "n_train": 534,
+        "n_val": 134,
+        "trained_at": "2026-04-21T14:31:06.481387+00:00"
+      },
+      "promoted_at": "2026-04-21T14:31:06.488580+00:00"
+    }
+  },
+  "ISCTR": {
+    "versions": [
+      {
+        "version": "production",
+        "source_path": "models\\ISCTR\\v1",
+        "prod_path": "models\\ISCTR\\production",
+        "metrics": {
+          "lstm_val_acc": 0.4743589758872986,
+          "xgb_f1": 0.4183,
+          "n_train": 534,
+          "n_val": 134,
+          "trained_at": "2026-04-21T14:31:06.491536+00:00"
+        },
+        "promoted_at": "2026-04-21T14:31:06.498252+00:00"
+      }
+    ],
+    "production": {
+      "version": "production",
+      "source_path": "models\\ISCTR\\v1",
+      "prod_path": "models\\ISCTR\\production",
+      "metrics": {
+        "lstm_val_acc": 0.4743589758872986,
+        "xgb_f1": 0.4183,
+        "n_train": 534,
+        "n_val": 134,
+        "trained_at": "2026-04-21T14:31:06.491536+00:00"
+      },
+      "promoted_at": "2026-04-21T14:31:06.498252+00:00"
+    }
+  },
+  "GARAN": {
+    "versions": [
+      {
+        "version": "production",
+        "source_path": "models\\GARAN\\v1",
+        "prod_path": "models\\GARAN\\production",
+        "metrics": {
+          "lstm_val_acc": 0.3205128312110901,
+          "xgb_f1": 0.2728,
+          "n_train": 534,
+          "n_val": 134,
+          "trained_at": "2026-04-21T14:31:06.500924+00:00"
+        },
+        "promoted_at": "2026-04-21T14:31:06.507175+00:00"
+      }
+    ],
+    "production": {
+      "version": "production",
+      "source_path": "models\\GARAN\\v1",
+      "prod_path": "models\\GARAN\\production",
+      "metrics": {
+        "lstm_val_acc": 0.3205128312110901,
+        "xgb_f1": 0.2728,
+        "n_train": 534,
+        "n_val": 134,
+        "trained_at": "2026-04-21T14:31:06.500924+00:00"
+      },
+      "promoted_at": "2026-04-21T14:31:06.507175+00:00"
+    }
+  },
+  "HALKB": {
+    "versions": [
+      {
+        "version": "production",
+        "source_path": "models\\HALKB\\v1",
+        "prod_path": "models\\HALKB\\production",
+        "metrics": {
+          "lstm_val_acc": 0.3205128312110901,
+          "xgb_f1": 0.3767,
+          "n_train": 534,
+          "n_val": 134,
+          "trained_at": "2026-04-21T14:31:06.507977+00:00"
+        },
+        "promoted_at": "2026-04-21T14:31:06.514699+00:00"
+      }
+    ],
+    "production": {
+      "version": "production",
+      "source_path": "models\\HALKB\\v1",
+      "prod_path": "models\\HALKB\\production",
+      "metrics": {
+        "lstm_val_acc": 0.3205128312110901,
+        "xgb_f1": 0.3767,
+        "n_train": 534,
+        "n_val": 134,
+        "trained_at": "2026-04-21T14:31:06.507977+00:00"
+      },
+      "promoted_at": "2026-04-21T14:31:06.514699+00:00"
+    }
+  },
+  "THYAO": {
+    "versions": [
+      {
+        "version": "production",
+        "source_path": "models\\THYAO\\v1",
+        "prod_path": "models\\THYAO\\production",
+        "metrics": {
+          "lstm_val_acc": 0.3589743673801422,
+          "xgb_f1": 0.3573,
+          "n_train": 534,
+          "n_val": 134,
+          "trained_at": "2026-04-21T14:31:27.159043+00:00"
+        },
+        "promoted_at": "2026-04-21T14:31:27.165671+00:00"
+      }
+    ],
+    "production": {
+      "version": "production",
+      "source_path": "models\\THYAO\\v1",
+      "prod_path": "models\\THYAO\\production",
+      "metrics": {
+        "lstm_val_acc": 0.3589743673801422,
+        "xgb_f1": 0.3573,
+        "n_train": 534,
+        "n_val": 134,
+        "trained_at": "2026-04-21T14:31:27.159043+00:00"
+      },
+      "promoted_at": "2026-04-21T14:31:27.165671+00:00"
+    }
+  },
+  "VAKBN": {
+    "versions": [
+      {
+        "version": "production",
+        "source_path": "models\\VAKBN\\v1",
+        "prod_path": "models\\VAKBN\\production",
+        "metrics": {
+          "lstm_val_acc": 0.38461539149284363,
+          "xgb_f1": 0.3149,
+          "n_train": 534,
+          "n_val": 134,
+          "trained_at": "2026-04-21T14:31:27.479368+00:00"
+        },
+        "promoted_at": "2026-04-21T14:31:27.489496+00:00"
+      }
+    ],
+    "production": {
+      "version": "production",
+      "source_path": "models\\VAKBN\\v1",
+      "prod_path": "models\\VAKBN\\production",
+      "metrics": {
+        "lstm_val_acc": 0.38461539149284363,
+        "xgb_f1": 0.3149,
+        "n_train": 534,
+        "n_val": 134,
+        "trained_at": "2026-04-21T14:31:27.479368+00:00"
+      },
+      "promoted_at": "2026-04-21T14:31:27.489496+00:00"
+    }
+  },
+  "TUPRS": {
+    "versions": [
+      {
+        "version": "production",
+        "source_path": "models\\TUPRS\\v1",
+        "prod_path": "models\\TUPRS\\production",
+        "metrics": {
+          "lstm_val_acc": 0.3205128312110901,
+          "xgb_f1": 0.3132,
+          "n_train": 534,
+          "n_val": 134,
+          "trained_at": "2026-04-21T14:31:29.776750+00:00"
+        },
+        "promoted_at": "2026-04-21T14:31:29.790086+00:00"
+      }
+    ],
+    "production": {
+      "version": "production",
+      "source_path": "models\\TUPRS\\v1",
+      "prod_path": "models\\TUPRS\\production",
+      "metrics": {
+        "lstm_val_acc": 0.3205128312110901,
+        "xgb_f1": 0.3132,
+        "n_train": 534,
+        "n_val": 134,
+        "trained_at": "2026-04-21T14:31:29.776750+00:00"
+      },
+      "promoted_at": "2026-04-21T14:31:29.790086+00:00"
+    }
+  },
+  "EREGL": {
+    "versions": [
+      {
+        "version": "production",
+        "source_path": "models\\EREGL\\v1",
+        "prod_path": "models\\EREGL\\production",
+        "metrics": {
+          "lstm_val_acc": 0.3589743673801422,
+          "xgb_f1": 0.231,
+          "n_train": 534,
+          "n_val": 134,
+          "trained_at": "2026-04-21T14:31:29.972468+00:00"
+        },
+        "promoted_at": "2026-04-21T14:31:29.988952+00:00"
+      }
+    ],
+    "production": {
+      "version": "production",
+      "source_path": "models\\EREGL\\v1",
+      "prod_path": "models\\EREGL\\production",
+      "metrics": {
+        "lstm_val_acc": 0.3589743673801422,
+        "xgb_f1": 0.231,
+        "n_train": 534,
+        "n_val": 134,
+        "trained_at": "2026-04-21T14:31:29.972468+00:00"
+      },
+      "promoted_at": "2026-04-21T14:31:29.988952+00:00"
+    }
+  },
+  "ENKAI": {
+    "versions": [
+      {
+        "version": "production",
+        "source_path": "models\\ENKAI\\v1",
+        "prod_path": "models\\ENKAI\\production",
+        "metrics": {
+          "lstm_val_acc": 0.3076923191547394,
+          "xgb_f1": 0.3558,
+          "n_train": 534,
+          "n_val": 134,
+          "trained_at": "2026-04-21T14:31:47.896736+00:00"
+        },
+        "promoted_at": "2026-04-21T14:31:47.907222+00:00"
+      }
+    ],
+    "production": {
+      "version": "production",
+      "source_path": "models\\ENKAI\\v1",
+      "prod_path": "models\\ENKAI\\production",
+      "metrics": {
+        "lstm_val_acc": 0.3076923191547394,
+        "xgb_f1": 0.3558,
+        "n_train": 534,
+        "n_val": 134,
+        "trained_at": "2026-04-21T14:31:47.896736+00:00"
+      },
+      "promoted_at": "2026-04-21T14:31:47.907222+00:00"
+    }
+  },
+  "PETKM": {
+    "versions": [
+      {
+        "version": "production",
+        "source_path": "models\\PETKM\\v1",
+        "prod_path": "models\\PETKM\\production",
+        "metrics": {
+          "lstm_val_acc": 0.42307692766189575,
+          "xgb_f1": 0.3484,
+          "n_train": 534,
+          "n_val": 134,
+          "trained_at": "2026-04-21T14:31:47.989093+00:00"
+        },
+        "promoted_at": "2026-04-21T14:31:47.996075+00:00"
+      }
+    ],
+    "production": {
+      "version": "production",
+      "source_path": "models\\PETKM\\v1",
+      "prod_path": "models\\PETKM\\production",
+      "metrics": {
+        "lstm_val_acc": 0.42307692766189575,
+        "xgb_f1": 0.3484,
+        "n_train": 534,
+        "n_val": 134,
+        "trained_at": "2026-04-21T14:31:47.989093+00:00"
+      },
+      "promoted_at": "2026-04-21T14:31:47.996075+00:00"
+    }
+  },
+  "FROTO": {
+    "versions": [
+      {
+        "version": "production",
+        "source_path": "models\\FROTO\\v1",
+        "prod_path": "models\\FROTO\\production",
+        "metrics": {
+          "lstm_val_acc": 0.21794871985912323,
+          "xgb_f1": 0.3495,
+          "n_train": 534,
+          "n_val": 134,
+          "trained_at": "2026-04-21T14:31:50.597481+00:00"
+        },
+        "promoted_at": "2026-04-21T14:31:50.614455+00:00"
+      }
+    ],
+    "production": {
+      "version": "production",
+      "source_path": "models\\FROTO\\v1",
+      "prod_path": "models\\FROTO\\production",
+      "metrics": {
+        "lstm_val_acc": 0.21794871985912323,
+        "xgb_f1": 0.3495,
+        "n_train": 534,
+        "n_val": 134,
+        "trained_at": "2026-04-21T14:31:50.597481+00:00"
+      },
+      "promoted_at": "2026-04-21T14:31:50.614455+00:00"
+    }
+  },
+  "TOASO": {
+    "versions": [
+      {
+        "version": "production",
+        "source_path": "models\\TOASO\\v1",
+        "prod_path": "models\\TOASO\\production",
+        "metrics": {
+          "lstm_val_acc": 0.5128205418586731,
+          "xgb_f1": 0.4459,
+          "n_train": 534,
+          "n_val": 134,
+          "trained_at": "2026-04-21T14:31:50.632575+00:00"
+        },
+        "promoted_at": "2026-04-21T14:31:50.649540+00:00"
+      }
+    ],
+    "production": {
+      "version": "production",
+      "source_path": "models\\TOASO\\v1",
+      "prod_path": "models\\TOASO\\production",
+      "metrics": {
+        "lstm_val_acc": 0.5128205418586731,
+        "xgb_f1": 0.4459,
+        "n_train": 534,
+        "n_val": 134,
+        "trained_at": "2026-04-21T14:31:50.632575+00:00"
+      },
+      "promoted_at": "2026-04-21T14:31:50.649540+00:00"
+    }
+  },
+  "ARCLK": {
+    "versions": [
+      {
+        "version": "production",
+        "source_path": "models\\ARCLK\\v1",
+        "prod_path": "models\\ARCLK\\production",
+        "metrics": {
+          "lstm_val_acc": 0.5,
+          "xgb_f1": 0.4361,
+          "n_train": 534,
+          "n_val": 134,
+          "trained_at": "2026-04-21T14:32:08.037687+00:00"
+        },
+        "promoted_at": "2026-04-21T14:32:08.045126+00:00"
+      }
+    ],
+    "production": {
+      "version": "production",
+      "source_path": "models\\ARCLK\\v1",
+      "prod_path": "models\\ARCLK\\production",
+      "metrics": {
+        "lstm_val_acc": 0.5,
+        "xgb_f1": 0.4361,
+        "n_train": 534,
+        "n_val": 134,
+        "trained_at": "2026-04-21T14:32:08.037687+00:00"
+      },
+      "promoted_at": "2026-04-21T14:32:08.045126+00:00"
+    }
+  },
+  "TCELL": {
+    "versions": [
+      {
+        "version": "production",
+        "source_path": "models\\TCELL\\v1",
+        "prod_path": "models\\TCELL\\production",
+        "metrics": {
+          "lstm_val_acc": 0.41025641560554504,
+          "xgb_f1": 0.3352,
+          "n_train": 534,
+          "n_val": 134,
+          "trained_at": "2026-04-21T14:32:09.681003+00:00"
+        },
+        "promoted_at": "2026-04-21T14:32:09.693390+00:00"
+      }
+    ],
+    "production": {
+      "version": "production",
+      "source_path": "models\\TCELL\\v1",
+      "prod_path": "models\\TCELL\\production",
+      "metrics": {
+        "lstm_val_acc": 0.41025641560554504,
+        "xgb_f1": 0.3352,
+        "n_train": 534,
+        "n_val": 134,
+        "trained_at": "2026-04-21T14:32:09.681003+00:00"
+      },
+      "promoted_at": "2026-04-21T14:32:09.693390+00:00"
+    }
+  },
+  "ASELS": {
+    "versions": [
+      {
+        "version": "production",
+        "source_path": "models\\ASELS\\v1",
+        "prod_path": "models\\ASELS\\production",
+        "metrics": {
+          "lstm_val_acc": 0.44871795177459717,
+          "xgb_f1": 0.3104,
+          "n_train": 534,
+          "n_val": 134,
+          "trained_at": "2026-04-21T14:32:12.431056+00:00"
+        },
+        "promoted_at": "2026-04-21T14:32:12.447863+00:00"
+      }
+    ],
+    "production": {
+      "version": "production",
+      "source_path": "models\\ASELS\\v1",
+      "prod_path": "models\\ASELS\\production",
+      "metrics": {
+        "lstm_val_acc": 0.44871795177459717,
+        "xgb_f1": 0.3104,
+        "n_train": 534,
+        "n_val": 134,
+        "trained_at": "2026-04-21T14:32:12.431056+00:00"
+      },
+      "promoted_at": "2026-04-21T14:32:12.447863+00:00"
+    }
+  },
+  "KCHOL": {
+    "versions": [
+      {
+        "version": "production",
+        "source_path": "models\\KCHOL\\v1",
+        "prod_path": "models\\KCHOL\\production",
+        "metrics": {
+          "lstm_val_acc": 0.5384615659713745,
+          "xgb_f1": 0.3634,
+          "n_train": 534,
+          "n_val": 134,
+          "trained_at": "2026-04-21T14:32:12.688224+00:00"
+        },
+        "promoted_at": "2026-04-21T14:32:12.703548+00:00"
+      }
+    ],
+    "production": {
+      "version": "production",
+      "source_path": "models\\KCHOL\\v1",
+      "prod_path": "models\\KCHOL\\production",
+      "metrics": {
+        "lstm_val_acc": 0.5384615659713745,
+        "xgb_f1": 0.3634,
+        "n_train": 534,
+        "n_val": 134,
+        "trained_at": "2026-04-21T14:32:12.688224+00:00"
+      },
+      "promoted_at": "2026-04-21T14:32:12.703548+00:00"
+    }
+  },
+  "SAHOL": {
+    "versions": [
+      {
+        "version": "production",
+        "source_path": "models\\SAHOL\\v1",
+        "prod_path": "models\\SAHOL\\production",
+        "metrics": {
+          "lstm_val_acc": 0.3717948794364929,
+          "xgb_f1": 0.4599,
+          "n_train": 534,
+          "n_val": 134,
+          "trained_at": "2026-04-21T14:32:23.770041+00:00"
+        },
+        "promoted_at": "2026-04-21T14:32:23.777958+00:00"
+      }
+    ],
+    "production": {
+      "version": "production",
+      "source_path": "models\\SAHOL\\v1",
+      "prod_path": "models\\SAHOL\\production",
+      "metrics": {
+        "lstm_val_acc": 0.3717948794364929,
+        "xgb_f1": 0.4599,
+        "n_train": 534,
+        "n_val": 134,
+        "trained_at": "2026-04-21T14:32:23.770041+00:00"
+      },
+      "promoted_at": "2026-04-21T14:32:23.777958+00:00"
+    }
+  },
+  "SISE": {
+    "versions": [
+      {
+        "version": "production",
+        "source_path": "models\\SISE\\v1",
+        "prod_path": "models\\SISE\\production",
+        "metrics": {
+          "lstm_val_acc": 0.39743590354919434,
+          "xgb_f1": 0.3067,
+          "n_train": 534,
+          "n_val": 134,
+          "trained_at": "2026-04-21T14:32:26.007005+00:00"
+        },
+        "promoted_at": "2026-04-21T14:32:26.014141+00:00"
+      }
+    ],
+    "production": {
+      "version": "production",
+      "source_path": "models\\SISE\\v1",
+      "prod_path": "models\\SISE\\production",
+      "metrics": {
+        "lstm_val_acc": 0.39743590354919434,
+        "xgb_f1": 0.3067,
+        "n_train": 534,
+        "n_val": 134,
+        "trained_at": "2026-04-21T14:32:26.007005+00:00"
+      },
+      "promoted_at": "2026-04-21T14:32:26.014141+00:00"
+    }
+  },
+  "BIMAS": {
+    "versions": [
+      {
+        "version": "production",
+        "source_path": "models\\BIMAS\\v1",
+        "prod_path": "models\\BIMAS\\production",
+        "metrics": {
+          "lstm_val_acc": 0.42307692766189575,
+          "xgb_f1": 0.249,
+          "n_train": 534,
+          "n_val": 134,
+          "trained_at": "2026-04-21T14:32:27.762730+00:00"
+        },
+        "promoted_at": "2026-04-21T14:32:27.769400+00:00"
+      }
+    ],
+    "production": {
+      "version": "production",
+      "source_path": "models\\BIMAS\\v1",
+      "prod_path": "models\\BIMAS\\production",
+      "metrics": {
+        "lstm_val_acc": 0.42307692766189575,
+        "xgb_f1": 0.249,
+        "n_train": 534,
+        "n_val": 134,
+        "trained_at": "2026-04-21T14:32:27.762730+00:00"
+      },
+      "promoted_at": "2026-04-21T14:32:27.769400+00:00"
+    }
+  },
+  "MGROS": {
+    "versions": [
+      {
+        "version": "production",
+        "source_path": "models\\MGROS\\v1",
+        "prod_path": "models\\MGROS\\production",
+        "metrics": {
+          "lstm_val_acc": 0.5384615659713745,
+          "xgb_f1": 0.3528,
+          "n_train": 534,
+          "n_val": 134,
+          "trained_at": "2026-04-21T14:32:28.074971+00:00"
+        },
+        "promoted_at": "2026-04-21T14:32:28.081490+00:00"
+      }
+    ],
+    "production": {
+      "version": "production",
+      "source_path": "models\\MGROS\\v1",
+      "prod_path": "models\\MGROS\\production",
+      "metrics": {
+        "lstm_val_acc": 0.5384615659713745,
+        "xgb_f1": 0.3528,
+        "n_train": 534,
+        "n_val": 134,
+        "trained_at": "2026-04-21T14:32:28.074971+00:00"
+      },
+      "promoted_at": "2026-04-21T14:32:28.081490+00:00"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "lookback": 20,
+  "n_features": 19,
+  "latent_dim": 8,
+  "dropout_rate": 0.2
+}

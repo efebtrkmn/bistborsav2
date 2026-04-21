@@ -1,0 +1,13 @@
+{
+  "trained_at": "2026-04-21T14:31:06.240811+00:00",
+  "n_train": 514,
+  "n_val": 114,
+  "n_features": 22,
+  "lookback": 20,
+  "latent_dim": 24,
+  "lstm_val_accuracy": 0.3589743673801422,
+  "xgb_f1_macro": 0.3267,
+  "xgb_accuracy": 0.3421,
+  "buy_threshold": 0.45,
+  "sell_threshold": 0.45
+}

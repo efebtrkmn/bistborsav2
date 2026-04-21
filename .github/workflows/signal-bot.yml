@@ -1,0 +1,130 @@
+name: BIST Signal Bot
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/30 * * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      TELEGRAM_CONFIDENCE_THRESHOLD: ${{ vars.TELEGRAM_CONFIDENCE_THRESHOLD || '70' }}
+      SIGNAL_LOOKBACK_MINUTES: ${{ vars.SIGNAL_LOOKBACK_MINUTES || '60' }}
+      STATELESS_MODE: "true"
+      HISTORY_DB_PATH: "/tmp/bist_signal_history.sqlite"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate Telegram secrets
+        run: |
+          if [ -z "${TELEGRAM_BOT_TOKEN}" ] || [ -z "${TELEGRAM_CHAT_ID}" ]; then
+            echo "TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID must be set as repository secrets."
+            exit 1
+          fi
+          case "${TELEGRAM_BOT_TOKEN}${TELEGRAM_CHAT_ID}" in
+            *'${'*|*'{{'*)
+              echo "Telegram secrets look unresolved. Check repository secrets configuration."
+              exit 1
+              ;;
+          esac
+
+      - name: Notify start
+        run: |
+          TG_URL="https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage"
+          MSG="BIST Signal Bot started. event=${{ github.event_name }} run_id=${{ github.run_id }} branch=${{ github.ref_name }}"
+          curl -fsS -X POST "${TG_URL}" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=${MSG}" > /dev/null
+
+      - name: Build and start services
+        run: |
+          docker compose up -d --build
+
+      - name: Wait for backend health
+        run: |
+          for i in {1..30}; do
+            if curl -fsS http://localhost:8000/ > /dev/null; then
+              echo "Backend is healthy"
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "Backend did not become healthy in time"
+          docker compose logs backend --tail=200 || true
+          exit 1
+
+      - name: Ingest + signal pipeline
+        id: pipeline
+        run: |
+          INGEST_JSON=$(curl -fsS -X POST http://localhost:8000/api/admin/ingest)
+          NOTIFY_JSON=$(curl -fsS -X POST http://localhost:8000/api/admin/notify-telegram)
+          EVAL_JSON=$(curl -fsS -X POST http://localhost:8000/api/admin/evaluate-history)
+
+          echo "ingest_response=${INGEST_JSON}"
+          echo "notify_response=${NOTIFY_JSON}"
+          echo "evaluate_response=${EVAL_JSON}"
+
+          export INGEST_JSON
+          export NOTIFY_JSON
+          export EVAL_JSON
+
+          NEW_ITEMS=$(python3 -c 'import json, os; print(int(json.loads(os.environ["INGEST_JSON"]).get("new_items", 0)))')
+          SENT_MESSAGES=$(python3 -c 'import json, os; print(int(json.loads(os.environ["NOTIFY_JSON"]).get("sent_messages", 0)))')
+          EVALUATED_SIGNALS=$(python3 -c 'import json, os; print(int(json.loads(os.environ["EVAL_JSON"]).get("evaluated_signals", 0)))')
+
+          echo "new_items=${NEW_ITEMS}" >> "$GITHUB_OUTPUT"
+          echo "sent_messages=${SENT_MESSAGES}" >> "$GITHUB_OUTPUT"
+          echo "evaluated_signals=${EVALUATED_SIGNALS}" >> "$GITHUB_OUTPUT"
+
+      - name: Warn if no news ingested
+        if: ${{ steps.pipeline.outputs.new_items == '0' }}
+        run: |
+          TG_URL="https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage"
+          MSG="Warning: BIST Signal Bot could not ingest new news in this run. run_id=${{ github.run_id }}"
+          curl -fsS -X POST "${TG_URL}" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=${MSG}" > /dev/null
+
+      - name: Notify success summary
+        if: ${{ success() }}
+        run: |
+          TG_URL="https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage"
+          MSG="BIST Signal Bot completed successfully. new_items=${{ steps.pipeline.outputs.new_items }} sent_messages=${{ steps.pipeline.outputs.sent_messages }} evaluated_signals=${{ steps.pipeline.outputs.evaluated_signals }}"
+          curl -fsS -X POST "${TG_URL}" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=${MSG}" > /dev/null
+
+      - name: Notify failure
+        if: ${{ failure() }}
+        run: |
+          TG_URL="https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage"
+          MSG="Warning: BIST Signal Bot failed and is shutting down. run_id=${{ github.run_id }}"
+          curl -fsS -X POST "${TG_URL}" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=${MSG}" > /dev/null
+
+      - name: Notify cancelled
+        if: ${{ cancelled() }}
+        run: |
+          TG_URL="https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage"
+          MSG="Warning: BIST Signal Bot run was cancelled. run_id=${{ github.run_id }}"
+          curl -fsS -X POST "${TG_URL}" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=${MSG}" > /dev/null
+
+      - name: Show backend logs
+        if: always()
+        run: docker compose logs backend --tail=200 || true
+
+      - name: Shutdown services
+        if: always()
+        run: docker compose down -v || true

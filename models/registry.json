@@ -1,0 +1,24 @@
+{
+  "THYAO": {
+    "versions": [
+      {
+        "version": "production",
+        "source_path": "models/test_ensemble",
+        "prod_path": "models\\THYAO\\production",
+        "metrics": {
+          "f1": 0.42
+        },
+        "promoted_at": "2026-04-20T15:26:47.930615+00:00"
+      }
+    ],
+    "production": {
+      "version": "production",
+      "source_path": "models/test_ensemble",
+      "prod_path": "models\\THYAO\\production",
+      "metrics": {
+        "f1": 0.42
+      },
+      "promoted_at": "2026-04-20T15:26:47.930615+00:00"
+    }
+  }
+}

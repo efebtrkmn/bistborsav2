@@ -1,0 +1,87 @@
+version: "3.9"
+
+services:
+  # ─────────────────────────────────────────────
+  # PostgreSQL — Haber ve sinyal geçmişi için
+  # ─────────────────────────────────────────────
+  postgres:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: bist
+      POSTGRES_PASSWORD: bist
+      POSTGRES_DB: bistdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bist -d bistdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # ─────────────────────────────────────────────
+  # Backend — FastAPI + ML Orchestrator
+  # ─────────────────────────────────────────────
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      # ML modelleri ve paper trading DB kalıcı olsun
+      - ./models:/app/models
+      - ./data:/app/data
+    environment:
+      # Veritabanı
+      DATABASE_URL: postgresql+asyncpg://bist:bist@postgres:5432/bistdb
+
+      # Haber kaynakları
+      RSS_SOURCES: "trthaber:https://www.trthaber.com/sondakika_articles.rss,aa:https://www.aa.com.tr/tr/rss/default?cat=ekonomi"
+      NEWS_TTL_DAYS: ${NEWS_TTL_DAYS:-3}
+      INGEST_INTERVAL_MINUTES: ${INGEST_INTERVAL_MINUTES:-10}
+      CLEANUP_INTERVAL_MINUTES: ${CLEANUP_INTERVAL_MINUTES:-60}
+
+      # Telegram
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+      TELEGRAM_CONFIDENCE_THRESHOLD: ${TELEGRAM_CONFIDENCE_THRESHOLD:-60.0}
+
+      # Paper Trading
+      PAPER_TRADING_CAPITAL: ${PAPER_TRADING_CAPITAL:-10000.0}
+      MAX_RISK_PCT: ${MAX_RISK_PCT:-0.02}
+      DAILY_LOSS_PCT: ${DAILY_LOSS_PCT:-0.05}
+
+      # ML Ayarları
+      MODELS_DIR: /app/models
+      ML_SCAN_INTERVAL_SECONDS: ${ML_SCAN_INTERVAL_SECONDS:-900}
+      LSTM_EPOCHS: ${LSTM_EPOCHS:-50}
+      LSTM_LOOKBACK: ${LSTM_LOOKBACK:-40}
+      WF_TRAIN_DAYS: ${WF_TRAIN_DAYS:-180}
+      WF_VAL_DAYS: ${WF_VAL_DAYS:-30}
+      WF_STEP_DAYS: ${WF_STEP_DAYS:-30}
+
+      # Diğer
+      STATELESS_MODE: ${STATELESS_MODE:-true}
+      HISTORY_DB_PATH: /app/data/bist_signal_history.sqlite
+      SIGNAL_LOOKBACK_MINUTES: ${SIGNAL_LOOKBACK_MINUTES:-60}
+
+  # ─────────────────────────────────────────────
+  # Frontend — Next.js / React dashboard
+  # ─────────────────────────────────────────────
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    environment:
+      API_URL: http://backend:8000
+
+volumes:
+  postgres_data:

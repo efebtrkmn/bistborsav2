@@ -1,0 +1,54 @@
+{
+  "petrol": {
+    "keywords": [
+      "petrol", "ham petrol", "akaryakıt", "akaryakit", "tüpraş", "tupras",
+      "benzin", "mazot", "doğalgaz", "dogalgaz", "enerji"
+    ],
+    "symbols": ["TUPRS", "AYGAZ"]
+  },
+  "altin": {
+    "keywords": [
+      "altın", "altin", "gram altın", "ons altın", "ons altin",
+      "değerli maden", "koza", "madencilik"
+    ],
+    "symbols": ["KOZAL", "KOZAA"]
+  },
+  "banka": {
+    "keywords": [
+      "banka", "bankacılık", "bankacilik", "kredi", "mevduat",
+      "garanti", "akbank", "yapı kredi", "yapi kredi", "iş bankası",
+      "is bankasi", "halkbank", "faiz", "merkez bankası", "merkez bankasi",
+      "para politikası"
+    ],
+    "symbols": ["GARAN", "AKBNK", "YKBNK", "ISCTR", "HALKB"]
+  },
+  "savunma": {
+    "keywords": [
+      "savunma", "askeri", "silah", "aselsan", "otokar", "harp",
+      "insansız hava aracı", "iha", "dronelar", "drone", "zırhlı",
+      "ihracat savunma", "savunma sanayi"
+    ],
+    "symbols": ["ASELS", "OTKAR"]
+  },
+  "teknoloji": {
+    "keywords": [
+      "teknoloji", "yazılım", "yapay zeka", "dijital", "bilişim",
+      "telekomünikasyon", "telekom"
+    ],
+    "symbols": ["ASELS", "LOGO", "TTKOM"]
+  },
+  "insaat": {
+    "keywords": [
+      "inşaat", "insaat", "konut", "gayrimenkul", "müteahhit",
+      "emlak", "bina"
+    ],
+    "symbols": ["ENKAI", "TOASO", "TKFEN"]
+  },
+  "otomotiv": {
+    "keywords": [
+      "otomotiv", "araç", "araç üretimi", "ford", "tofaş", "tofas",
+      "oyak renault", "elektrikli araç", "ihracat otomotiv"
+    ],
+    "symbols": ["TOASO", "FROTO", "TTRAK"]
+  }
+}
